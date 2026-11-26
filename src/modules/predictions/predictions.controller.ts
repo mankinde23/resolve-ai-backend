@@ -22,7 +22,10 @@ export async function createPrediction(
     return;
   }
 
-  const prediction = await classifyTicket(parsed.data.text);
+const prediction = await classifyTicket(
+  parsed.data.text,
+  res.locals.requestId as string,
+);
 
   res.status(200).json({
     data: prediction,

@@ -8,7 +8,10 @@ import {
 
 export async function createTicket(req: Request, res: Response) {
   const input = createTicketSchema.parse(req.body);
-  const ticket = await ticketsService.create(input.text);
+const ticket = await ticketsService.create(
+  input.text,
+  res.locals.requestId as string,
+);
 
   res.status(201).json({ data: ticket });
 }

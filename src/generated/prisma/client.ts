@@ -44,3 +44,8 @@ export { Prisma }
  * 
  */
 export type Ticket = Prisma.TicketModel
+/**
+ * Model AiExecution
+ * 
+ */
+export type AiExecution = Prisma.AiExecutionModel

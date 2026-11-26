@@ -20,10 +20,38 @@ model Ticket {
   requiresHumanReview Boolean  @default(true) @map("requires_human_review")
   reason              String   @default("legacy_ticket_without_triage") @db.VarChar(100)
   createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  severity            String  @default("undetermined") @db.VarChar(20)
-  severityReason      String  @default("legacy_ticket_without_severity") 
-  @map("severity_reason") @db.VarChar(100)
+  severity            String   @default("undetermined") @db.VarChar(20)
+  severityReason String @default("legacy_ticket_without_severity") @map("severity_reason") @db.VarChar(100)
   needsMoreInformation Boolean @default(true) @map("needs_more_information")
+
+  aiExecutions AiExecution[]
+
   @@index([createdAt(sort: Desc)], map: "idx_tickets_created_at")
   @@map("tickets")
+}
+
+model AiExecution {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ticketId        String?   @map("ticket_id") @db.Uuid
+  requestId       String?   @map("request_id") @db.VarChar(128)
+  workflowName    String    @map("workflow_name") @db.VarChar(100)
+  workflowVersion String    @map("workflow_version") @db.VarChar(100)
+  modelProvider   String    @map("model_provider") @db.VarChar(50)
+  modelName       String    @map("model_name") @db.VarChar(100)
+  modelVersion    String?   @map("model_version") @db.VarChar(100)
+  status          String    @default("running") @db.VarChar(20)
+  inputHash       String    @map("input_hash") @db.Char(64)
+  output          Json?
+  latencyMs       Int?      @map("latency_ms")
+  errorCode       String?   @map("error_code") @db.VarChar(100)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt     DateTime? @map("completed_at") @db.Timestamptz(6)
+
+  ticket Ticket? @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc)], map: "idx_ai_executions_created_at")
+  @@index([requestId], map: "idx_ai_executions_request_id")
+  @@index([ticketId], map: "idx_ai_executions_ticket_id")
+  @@index([status, createdAt(sort: Desc)], map: "idx_ai_executions_status_created_at")
+  @@map("ai_executions")
 }

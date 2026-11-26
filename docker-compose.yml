@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: resolve-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: resolve_user
+      POSTGRES_PASSWORD: resolve_local_dev_password
+      POSTGRES_DB: resolve_ai
+    ports:
+      - "5433:5432"
+    volumes:
+      - resolve_ai_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolve_user -d resolve_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  resolve_ai_postgres_data:

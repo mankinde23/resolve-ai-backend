@@ -20,6 +20,7 @@ const envSchema = z.object({
   ML_SERVICE_URL: z.string().url().default("http://localhost:8000"),
 
   ML_SERVICE_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
+  AI_RESOLUTION_TIMEOUT_MS: z.coerce.number().int().positive().default(240000),
   DATABASE_URL: z.string().url(),
 });
 

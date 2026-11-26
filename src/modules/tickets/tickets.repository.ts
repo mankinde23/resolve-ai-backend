@@ -29,6 +29,9 @@ export const ticketsRepository = {
       orderBy: { createdAt: "desc" },
       take: limit,
       skip: offset,
+      include: {
+        aiExecutions: true,
+      },
     });
   },
 
@@ -39,6 +42,9 @@ export const ticketsRepository = {
   findById(id: string) {
     return prisma.ticket.findUnique({
       where: { id },
+      include: {
+        aiExecutions: true,
+      },
     });
   },
 };

@@ -1,89 +1,135 @@
 import { env } from "../config/env.js";
 import { logger } from "../config/logger.js";
 import { ApiError } from "../lib/api-error.js";
+
 import {
   predictionResponseSchema,
   type PredictionResponse,
 } from "../modules/predictions/predictions.schema.js";
 
-// interface MlPredictionResponse {
-//   predicted_category: string;
-//   model_version: string;
-//   confidence: number | null;
-//   action: "auto_route" | "human_review" | "escalate";
-//   priority: "normal" | "high";
-//   requires_human_review: boolean;
-//   reason: string;
-// }
+import {
+  resolutionResponseSchema,
+  type ResolutionResponse,
+} from "../modules/ai-executions/resolution.schema.js";
 
-export async function predictTicket(text: string): Promise<PredictionResponse> {
+async function postToMlService<T>(
+  endpoint: string,
+  text: string,
+  requestId: string | undefined,
+  timeoutMs: number,
+  schema: { safeParse: (data: unknown) => any },
+  operation: string,
+): Promise<T> {
   let response: Response;
 
   try {
-    response = await fetch(`${env.ML_SERVICE_URL}/predict`, {
+    response = await fetch(`${env.ML_SERVICE_URL}${endpoint}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        ...(requestId ? { "X-Request-ID": requestId } : {}),
       },
       body: JSON.stringify({ text }),
-      signal: AbortSignal.timeout(env.ML_SERVICE_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
+    const timedOut =
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError");
 
-    logger.warn({ timedOut, err: error }, "ML service request failed");
+    logger.warn(
+      { requestId, timedOut, err: error, operation },
+      "ML service request failed",
+    );
 
     throw new ApiError(
       timedOut ? 504 : 503,
       timedOut ? "ML_SERVICE_TIMEOUT" : "ML_SERVICE_UNAVAILABLE",
       timedOut
-        ? "The prediction service took too long to respond."
-        : "The prediction service is currently unavailable.",
+        ? "The AI service took too long to respond."
+        : "The AI service is currently unavailable.",
     );
   }
 
   if (!response.ok) {
-    // Do not forward internal Python error details to API consumers.
+    const responseText = await response.text().catch(() => "");
+
     logger.warn(
-      { status: response.status },
+      {
+        requestId,
+        status: response.status,
+        operation,
+        response: responseText.slice(0, 1000),
+      },
       "ML service returned a non-success response",
     );
 
     throw new ApiError(
       502,
       "ML_SERVICE_ERROR",
-      "The prediction service could not process the ticket.",
+      "The AI service could not process the ticket.",
     );
   }
 
   let body: unknown;
 
   try {
-    // body = (await response.json()) as MlPredictionResponse;
     body = await response.json();
   } catch {
     throw new ApiError(
       502,
       "INVALID_ML_RESPONSE",
-      "The prediction service returned an invalid response.",
+      "The AI service returned invalid JSON.",
     );
   }
 
-  const parsed = predictionResponseSchema.safeParse(body);
+  const parsed = schema.safeParse(body);
 
   if (!parsed.success) {
     logger.error(
-      { issues: parsed.error.issues },
+      {
+        requestId,
+        operation,
+        issues: parsed.error.issues,
+      },
       "ML service response did not match the expected schema",
     );
 
     throw new ApiError(
       502,
       "INVALID_ML_RESPONSE",
-      "The prediction service returned an invalid response.",
+      "The AI service returned an unexpected response.",
     );
   }
 
-  return parsed.data;
+  return parsed.data as T;
+}
+
+export function predictTicket(
+  text: string,
+  requestId?: string,
+): Promise<PredictionResponse> {
+  return postToMlService<PredictionResponse>(
+    "/predict",
+    text,
+    requestId,
+    env.ML_SERVICE_TIMEOUT_MS,
+    predictionResponseSchema,
+    "classification",
+  );
+}
+
+export function resolveTicket(
+  text: string,
+  requestId?: string,
+): Promise<ResolutionResponse> {
+  return postToMlService<ResolutionResponse>(
+    "/resolve",
+    text,
+    requestId,
+    env.AI_RESOLUTION_TIMEOUT_MS,
+    resolutionResponseSchema,
+    "resolution",
+  );
 }

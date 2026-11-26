@@ -280,6 +280,7 @@ export type TicketWhereInput = {
   severity?: Prisma.StringFilter<"Ticket"> | string
   severityReason?: Prisma.StringFilter<"Ticket"> | string
   needsMoreInformation?: Prisma.BoolFilter<"Ticket"> | boolean
+  aiExecutions?: Prisma.AiExecutionListRelationFilter
 }
 
 export type TicketOrderByWithRelationInput = {
@@ -296,6 +297,7 @@ export type TicketOrderByWithRelationInput = {
   severity?: Prisma.SortOrder
   severityReason?: Prisma.SortOrder
   needsMoreInformation?: Prisma.SortOrder
+  aiExecutions?: Prisma.AiExecutionOrderByRelationAggregateInput
 }
 
 export type TicketWhereUniqueInput = Prisma.AtLeast<{
@@ -315,6 +317,7 @@ export type TicketWhereUniqueInput = Prisma.AtLeast<{
   severity?: Prisma.StringFilter<"Ticket"> | string
   severityReason?: Prisma.StringFilter<"Ticket"> | string
   needsMoreInformation?: Prisma.BoolFilter<"Ticket"> | boolean
+  aiExecutions?: Prisma.AiExecutionListRelationFilter
 }, "id">
 
 export type TicketOrderByWithAggregationInput = {
@@ -371,6 +374,7 @@ export type TicketCreateInput = {
   severity?: string
   severityReason?: string
   needsMoreInformation?: boolean
+  aiExecutions?: Prisma.AiExecutionCreateNestedManyWithoutTicketInput
 }
 
 export type TicketUncheckedCreateInput = {
@@ -387,6 +391,7 @@ export type TicketUncheckedCreateInput = {
   severity?: string
   severityReason?: string
   needsMoreInformation?: boolean
+  aiExecutions?: Prisma.AiExecutionUncheckedCreateNestedManyWithoutTicketInput
 }
 
 export type TicketUpdateInput = {
@@ -403,6 +408,7 @@ export type TicketUpdateInput = {
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   severityReason?: Prisma.StringFieldUpdateOperationsInput | string
   needsMoreInformation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  aiExecutions?: Prisma.AiExecutionUpdateManyWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateInput = {
@@ -419,6 +425,7 @@ export type TicketUncheckedUpdateInput = {
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   severityReason?: Prisma.StringFieldUpdateOperationsInput | string
   needsMoreInformation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  aiExecutions?: Prisma.AiExecutionUncheckedUpdateManyWithoutTicketNestedInput
 }
 
 export type TicketCreateManyInput = {
@@ -525,6 +532,11 @@ export type TicketSumOrderByAggregateInput = {
   confidence?: Prisma.SortOrder
 }
 
+export type TicketNullableScalarRelationFilter = {
+  is?: Prisma.TicketWhereInput | null
+  isNot?: Prisma.TicketWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -545,6 +557,131 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type TicketCreateNestedOneWithoutAiExecutionsInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutAiExecutionsInput, Prisma.TicketUncheckedCreateWithoutAiExecutionsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutAiExecutionsInput
+  connect?: Prisma.TicketWhereUniqueInput
+}
+
+export type TicketUpdateOneWithoutAiExecutionsNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutAiExecutionsInput, Prisma.TicketUncheckedCreateWithoutAiExecutionsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutAiExecutionsInput
+  upsert?: Prisma.TicketUpsertWithoutAiExecutionsInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutAiExecutionsInput, Prisma.TicketUpdateWithoutAiExecutionsInput>, Prisma.TicketUncheckedUpdateWithoutAiExecutionsInput>
+}
+
+export type TicketCreateWithoutAiExecutionsInput = {
+  id?: string
+  text: string
+  predictedCategory: string
+  modelVersion: string
+  confidence?: number | null
+  action?: string
+  priority?: string
+  requiresHumanReview?: boolean
+  reason?: string
+  createdAt?: Date | string
+  severity?: string
+  severityReason?: string
+  needsMoreInformation?: boolean
+}
+
+export type TicketUncheckedCreateWithoutAiExecutionsInput = {
+  id?: string
+  text: string
+  predictedCategory: string
+  modelVersion: string
+  confidence?: number | null
+  action?: string
+  priority?: string
+  requiresHumanReview?: boolean
+  reason?: string
+  createdAt?: Date | string
+  severity?: string
+  severityReason?: string
+  needsMoreInformation?: boolean
+}
+
+export type TicketCreateOrConnectWithoutAiExecutionsInput = {
+  where: Prisma.TicketWhereUniqueInput
+  create: Prisma.XOR<Prisma.TicketCreateWithoutAiExecutionsInput, Prisma.TicketUncheckedCreateWithoutAiExecutionsInput>
+}
+
+export type TicketUpsertWithoutAiExecutionsInput = {
+  update: Prisma.XOR<Prisma.TicketUpdateWithoutAiExecutionsInput, Prisma.TicketUncheckedUpdateWithoutAiExecutionsInput>
+  create: Prisma.XOR<Prisma.TicketCreateWithoutAiExecutionsInput, Prisma.TicketUncheckedCreateWithoutAiExecutionsInput>
+  where?: Prisma.TicketWhereInput
+}
+
+export type TicketUpdateToOneWithWhereWithoutAiExecutionsInput = {
+  where?: Prisma.TicketWhereInput
+  data: Prisma.XOR<Prisma.TicketUpdateWithoutAiExecutionsInput, Prisma.TicketUncheckedUpdateWithoutAiExecutionsInput>
+}
+
+export type TicketUpdateWithoutAiExecutionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  predictedCategory?: Prisma.StringFieldUpdateOperationsInput | string
+  modelVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  confidence?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresHumanReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  severity?: Prisma.StringFieldUpdateOperationsInput | string
+  severityReason?: Prisma.StringFieldUpdateOperationsInput | string
+  needsMoreInformation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type TicketUncheckedUpdateWithoutAiExecutionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  predictedCategory?: Prisma.StringFieldUpdateOperationsInput | string
+  modelVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  confidence?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  action?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresHumanReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  severity?: Prisma.StringFieldUpdateOperationsInput | string
+  severityReason?: Prisma.StringFieldUpdateOperationsInput | string
+  needsMoreInformation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+
+/**
+ * Count Type TicketCountOutputType
+ */
+
+export type TicketCountOutputType = {
+  aiExecutions: number
+}
+
+export type TicketCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  aiExecutions?: boolean | TicketCountOutputTypeCountAiExecutionsArgs
+}
+
+/**
+ * TicketCountOutputType without action
+ */
+export type TicketCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketCountOutputType
+   */
+  select?: Prisma.TicketCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TicketCountOutputType without action
+ */
+export type TicketCountOutputTypeCountAiExecutionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AiExecutionWhereInput
+}
 
 
 export type TicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -561,6 +698,8 @@ export type TicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   severity?: boolean
   severityReason?: boolean
   needsMoreInformation?: boolean
+  aiExecutions?: boolean | Prisma.Ticket$aiExecutionsArgs<ExtArgs>
+  _count?: boolean | Prisma.TicketCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -612,10 +751,18 @@ export type TicketSelectScalar = {
 }
 
 export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "text" | "predictedCategory" | "modelVersion" | "confidence" | "action" | "priority" | "requiresHumanReview" | "reason" | "createdAt" | "severity" | "severityReason" | "needsMoreInformation", ExtArgs["result"]["ticket"]>
+export type TicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  aiExecutions?: boolean | Prisma.Ticket$aiExecutionsArgs<ExtArgs>
+  _count?: boolean | Prisma.TicketCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type TicketIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type TicketIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $TicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Ticket"
-  objects: {}
+  objects: {
+    aiExecutions: Prisma.$AiExecutionPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     text: string
@@ -1024,6 +1171,7 @@ readonly fields: TicketFieldRefs;
  */
 export interface Prisma__TicketClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  aiExecutions<T extends Prisma.Ticket$aiExecutionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ticket$aiExecutionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1083,6 +1231,10 @@ export type TicketFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  /**
    * Filter, which Ticket to fetch.
    */
   where: Prisma.TicketWhereUniqueInput
@@ -1101,6 +1253,10 @@ export type TicketFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  /**
    * Filter, which Ticket to fetch.
    */
   where: Prisma.TicketWhereUniqueInput
@@ -1118,6 +1274,10 @@ export type TicketFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Ticket
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
   /**
    * Filter, which Ticket to fetch.
    */
@@ -1167,6 +1327,10 @@ export type TicketFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  /**
    * Filter, which Ticket to fetch.
    */
   where?: Prisma.TicketWhereInput
@@ -1214,6 +1378,10 @@ export type TicketFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Ticket
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
   /**
    * Filter, which Tickets to fetch.
    */
@@ -1263,6 +1431,10 @@ export type TicketCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  /**
    * The data needed to create a Ticket.
    */
   data: Prisma.XOR<Prisma.TicketCreateInput, Prisma.TicketUncheckedCreateInput>
@@ -1310,6 +1482,10 @@ export type TicketUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Ticket
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
   /**
    * The data needed to update a Ticket.
    */
@@ -1377,6 +1553,10 @@ export type TicketUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  /**
    * The filter to search for the Ticket to update in case it exists.
    */
   where: Prisma.TicketWhereUniqueInput
@@ -1403,6 +1583,10 @@ export type TicketDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  /**
    * Filter which Ticket to delete.
    */
   where: Prisma.TicketWhereUniqueInput
@@ -1423,6 +1607,30 @@ export type TicketDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Ticket.aiExecutions
+ */
+export type Ticket$aiExecutionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AiExecution
+   */
+  select?: Prisma.AiExecutionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AiExecution
+   */
+  omit?: Prisma.AiExecutionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AiExecutionInclude<ExtArgs> | null
+  where?: Prisma.AiExecutionWhereInput
+  orderBy?: Prisma.AiExecutionOrderByWithRelationInput | Prisma.AiExecutionOrderByWithRelationInput[]
+  cursor?: Prisma.AiExecutionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AiExecutionScalarFieldEnum | Prisma.AiExecutionScalarFieldEnum[]
+}
+
+/**
  * Ticket without action
  */
 export type TicketDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1434,4 +1642,8 @@ export type TicketDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Ticket
    */
   omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
 }

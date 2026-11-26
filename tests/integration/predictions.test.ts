@@ -23,23 +23,28 @@ describe("POST /api/v1/predictions", () => {
       confidence: 0.836315670551022,
     });
 
-    const response = await request(app)
-      .post("/api/v1/predictions")
-      .send({ text: "I cannot reset my account password." });
+   const response = await request(app)
+     .post("/api/v1/predictions")
+     .set("X-Request-ID", "resolve-test-123")
+     .send({ text: "I cannot reset my account password." });
 
     expect(response.status).toBe(200);
     expect(response.body.data.predicted_category).toBe("Account");
     expect(response.body.data.model_version).toBe("baseline-v1");
     expect(response.body.data.confidence).toBeCloseTo(0.8363);
-    expect(mockPredictTicket).toHaveBeenCalledWith(
-      "I cannot reset my account password.",
-    );
+   expect(mockPredictTicket).toHaveBeenCalledWith(
+     "I cannot reset my account password.",
+     "resolve-test-123",
+   );
+
+   expect(response.headers["x-request-id"]).toBe("resolve-test-123");
   });
 
   it("rejects empty ticket text", async () => {
-    const response = await request(app)
-      .post("/api/v1/predictions")
-      .send({ text: "   " });
+   const response = await request(app)
+     .post("/api/v1/predictions")
+     .set("X-Request-ID", "resolve-test-123")
+     .send({ text: "I cannot reset my account password." });
 
     expect(response.status).toBe(400);
     expect(response.body.error.code).toBe("VALIDATION_ERROR");
